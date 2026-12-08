@@ -1,40 +1,23 @@
-# LOL Generator (React + TypeScript)
+# LOL Generator
 
-Generador de chistes con React, TypeScript y Vite. Usa [JokeAPI](https://v2.jokeapi.dev) con el
-filtro seguro activado (`safe-mode` + `blacklistFlags`).
+A joke generator built with **React**, **TypeScript** and **Vite**. It fetches random two-part jokes from [JokeAPI](https://v2.jokeapi.dev) and lets you reveal the punchline with a random funny GIF.
 
-## Estructura
+**Live demo:** https://Ferguson66.github.io/lol-generator/
+
+## Project structure
+
+The project follows **Atomic Design** principles, and all API access is isolated in a service file.
 
 ```
 src/
-├── types/Joke.ts            # Tipos de la respuesta de la API
-├── services/jokeApi.ts      # Único sitio donde se hace fetch
-└── components/              # Atomic Design
-    ├── atoms/               # Title, Text, Button, Image
-    ├── molecules/           # Punchline, ErrorMessage
-    ├── organisms/           # JokeCard
-    ├── templates/           # MainTemplate
-    └── pages/               # JokePage (estado y lógica)
+├── types/
+│   └── Joke.ts            # Types for the API response
+├── services/
+│   └── jokeApi.ts         # The only place where fetch is used
+└── components/
+    ├── atoms/             # Title, Text, Button, Image
+    ├── molecules/         # Punchline, ErrorMessage
+    ├── organisms/         # JokeCard
+    ├── templates/         # MainTemplate
+    └── pages/             # JokePage (state and logic)
 ```
-
-## Ejecutar en local
-
-```bash
-npm install
-npm run dev
-```
-
-## Despliegue en GitHub Pages
-
-1. En `vite.config.ts`, deja `base` con el nombre exacto de tu repositorio: `'/nombre-del-repo/'`.
-2. Sube el proyecto a GitHub (rama `main`).
-3. Ejecuta:
-
-```bash
-npm run deploy
-```
-
-   Esto compila el proyecto (`tsc && vite build`) y publica la carpeta `dist` en la rama `gh-pages`.
-4. En GitHub: **Settings → Pages → Source: Deploy from a branch → rama `gh-pages`, carpeta `/ (root)`**.
-
-La web quedará en `https://TU-USUARIO.github.io/nombre-del-repo/`.
